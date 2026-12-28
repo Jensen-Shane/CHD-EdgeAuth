@@ -1,0 +1,4 @@
+.edge-test-profile/
+.edge-pid
+.edge-*.log
+*.log

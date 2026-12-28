@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CHD 统一身份认证保活</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand">
+        <img class="logo" src="../icons/icon48.png" alt="">
+        <div class="brand-text">
+          <h1>统一身份认证保活</h1>
+          <p>长安大学 · Edge 扩展</p>
+        </div>
+      </div>
+      <span id="statusPill" class="pill pill-unknown">检查中</span>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <div>
+          <div class="label strong">自动登录</div>
+          <p id="toggleHint" class="hint">检测到统一认证登录页时自动填写并登录</p>
+        </div>
+        <label class="switch" title="自动登录开关">
+          <input id="enabledToggle" type="checkbox" aria-label="自动登录开关">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div id="messageBox" class="message hidden" role="status">
+        <span id="messageText"></span>
+        <button id="retryBtn" class="btn btn-small hidden" type="button">重试</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>登录凭据</h2>
+        <span id="credState" class="muted">未保存</span>
+      </div>
+
+      <div id="savedBox" class="saved hidden">
+        <div class="saved-info">
+          <span class="label">已保存账号</span>
+          <strong id="savedUsername">—</strong>
+        </div>
+        <div class="saved-actions">
+          <button id="editCredBtn" class="btn btn-ghost" type="button">修改</button>
+          <button id="clearCredBtn" class="btn btn-danger-ghost" type="button">清除</button>
+        </div>
+      </div>
+
+      <form id="credForm" class="form" novalidate>
+        <label class="field">
+          <span>学号 / 工号</span>
+          <input id="usernameInput" name="username" type="text" autocomplete="username" maxlength="100" placeholder="请输入学号或工号" required>
+        </label>
+        <label class="field">
+          <span>统一身份认证密码</span>
+          <input id="passwordInput" name="password" type="password" autocomplete="current-password" maxlength="32" placeholder="请输入密码" required>
+        </label>
+        <div class="form-actions">
+          <button id="saveBtn" class="btn btn-primary" type="submit">保存并启用</button>
+          <button id="cancelEditBtn" class="btn btn-ghost hidden" type="button">取消</button>
+        </div>
+      </form>
+      <p id="formError" class="form-error hidden" role="alert"></p>
+    </section>
+
+    <footer class="foot">
+      <p>凭据仅使用本机不可导出密钥加密保存。遇到验证码、密码错误或网络异常会暂停自动登录；主动退出登录后也会暂停，直到重新开启或手动登录一次。</p>
+      <p id="lastAction" class="last-action"></p>
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
