@@ -21,6 +21,11 @@
 - **弹窗控制**：显示当前登录状态（对 `ids.chd.edu.cn` 会话探针）、自动登录开关、保存/修改/清除账号密码、手动重试与最近登录时间。
 - **本地无外部依赖**：不加载远程脚本、字体、统计或第三方服务。
 
+## 下载发行包
+
+- 前往 [Releases](https://github.com/Jensen-Shane/CHD-EdgeAuth/releases) 下载最新版本的 zip 压缩包，解压后得到扩展文件夹（直接包含 `manifest.json` 的那层目录）。
+- 也可以直接克隆本仓库使用，功能与发行包一致。
+
 ## 安装方法（Edge 开发者模式）
 
 1. 打开 Edge，在地址栏输入 `edge://extensions` 并回车。
